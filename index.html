@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victor Lopes | Portfólio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <!-- AOS Animations -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --primary: #1e293b;
+      --accent: #38bdf8;
+      --placeholder: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text);
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      background-color: var(--primary);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    header nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    header nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .hero .buttons a {
+      margin: 0 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background-color: var(--accent);
+      color: #000;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .hero .buttons a:hover {
+      background-color: #0ea5e9;
+    }
+
+    .stacks img {
+      height: 48px;
+      margin: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .stacks img:hover {
+      transform: scale(1.1);
+    }
+
+    .swiper {
+      width: 100%;
+      padding: 2rem 0;
+    }
+
+    .swiper-slide {
+      background-color: var(--primary);
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: var(--placeholder);
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 0.75rem 1rem;
+      background: var(--placeholder);
+      border: 1px solid #334155;
+      color: white;
+      border-radius: var(--radius);
+      font-size: 1rem;
+    }
+
+    .contact-form button {
+      background-color: var(--accent);
+      color: #000;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.75rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background-color: #0ea5e9;
+    }
+
+    section {
+      padding: 4rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      color: var(--text);
+    }
+
+    .section::after {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 3px;
+      margin: 0.5rem auto 0;
+      background-color: var(--accent);
+      border-radius: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      color: var(--accent);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      z-index: 10;
+    }
+
+    .swiper-button-prev {
+      left: 0px;
+    }
+
+    .swiper-button-next {
+      right: 0px;
+    }
+
+    @media (max-width: 480px) {
+      .swiper-button-prev {
+        left: -10px;
+      }
+      .swiper-button-next {
+        right: -10px;
+      }
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+      .hero h2 {
+        font-size: 1.2rem;
+      }
+      .hero .buttons a {
+        margin: 0.5rem 0;
+        display: inline-block;
+        width: 100%;
+        max-width: 250px;
+      }
+      .contact-form input,
+      .contact-form textarea,
+      .contact-form button {
+        font-size: 0.95rem;
+      }
+      section {
+        padding: 3rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>Victor Lopes</strong></div>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#stacks">Stacks</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Victor Lopes</h1>
+    <h2><span id="typed"></span></h2>
+    <p></p>
+    <div class="buttons">
+      <a href="#contato">Fale comigo</a>
+      <a href="CV - Victor Lopes ABR2025.pdf" target="_blank">Baixar Currículo</a>
+    </div>
+  </section>
+
+  <section id="sobre" data-aos="fade-up">
+    <h2 class="section">Sobre Mim</h2>
+    <p>Sou um analista de sistemas e dados com forte atuação em desenvolvimento web e análise técnica. Conecto código e inteligência de dados para criar soluções que otimizam decisões e geram valor real.
+    </p>
+  </section>
+
+  <section id="stacks" data-aos="fade-up">
+    <h2 class="section">Stacks & Idiomas</h2>
+  
+    <h3>Front-end</h3>
+    <div class="stacks">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-line.svg" alt="Next.js" style="background-color: white; border-radius: 4px; padding: 2px;" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" />
+    </div>
+  
+    <h3>Back-end</h3>
+    <div class="stacks">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" />
+    </div>
+  
+    <h3>Bancos de Dados</h3>
+    <div class="stacks">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" alt="Oracle" />
+    </div>
+  
+    <h3>Versionamento</h3>
+    <div class="stacks">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" style="background-color: white; border-radius: 4px; padding: 2px;" />
+    </div>
+  
+    <p style="margin-top: 1rem;"><strong>Outras ferramentas:</strong> TailwindCSS, Shadcn UI, SQL Server, Power BI, Microsoft Office</p>
+    <p><strong>Idiomas:</strong> Português (Nativo), Inglês (Pré-avançado), Alemão (Básico)</p>
+  </section>
+  
+
+  <section id="projetos" data-aos="fade-up">
+    <h2 class="section">Projetos</h2>
+    <div class="swiper swiper-container">
+      <div class="swiper-wrapper">
+        <!-- Slide 1 -->
+        <div class="swiper-slide">
+          <img src="https://via.placeholder.com/600x300" alt="Imagem do Projeto" style="width: 100%; border-radius: 12px; margin-bottom: 1rem;">
+          <h3 style="margin-bottom: 0.5rem;">Nome do Projeto 1</h3>
+          <p style="margin-bottom: 1rem; color: var(--muted);">Descrição curta do projeto que mostra suas funcionalidades principais.</p>
+          <a href="#" target="_blank" style="margin-right: 0.5rem; padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">GitHub</a>
+          <a href="#" target="_blank" style="padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">Deploy</a>
+        </div>
+  
+        <!-- Slide 2 -->
+        <div class="swiper-slide">
+          <img src="https://via.placeholder.com/600x300" alt="Imagem do Projeto" style="width: 100%; border-radius: 12px; margin-bottom: 1rem;">
+          <h3 style="margin-bottom: 0.5rem;">Nome do Projeto 2</h3>
+          <p style="margin-bottom: 1rem; color: var(--muted);">Descrição curta do projeto que mostra suas funcionalidades principais.</p>
+          <a href="#" target="_blank" style="margin-right: 0.5rem; padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">GitHub</a>
+          <a href="#" target="_blank" style="padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">Deploy</a>
+        </div>
+  
+        <!-- Slide 3 -->
+        <div class="swiper-slide">
+            <img src="https://via.placeholder.com/600x300" alt="Imagem do Projeto" style="width: 100%; border-radius: 12px; margin-bottom: 1rem;">
+            <h3 style="margin-bottom: 0.5rem;">Nome do Projeto 3</h3>
+            <p style="margin-bottom: 1rem; color: var(--muted);">Descrição curta do projeto que mostra suas funcionalidades principais.</p>
+            <a href="#" target="_blank" style="margin-right: 0.5rem; padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">GitHub</a>
+            <a href="#" target="_blank" style="padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">Deploy</a>
+          </div>
+
+        <!-- Slide 4 -->
+        <div class="swiper-slide">
+            <img src="https://via.placeholder.com/600x300" alt="Imagem do Projeto" style="width: 100%; border-radius: 12px; margin-bottom: 1rem;">
+            <h3 style="margin-bottom: 0.5rem;">Nome do Projeto 4</h3>
+            <p style="margin-bottom: 1rem; color: var(--muted);">Descrição curta do projeto que mostra suas funcionalidades principais.</p>
+            <a href="#" target="_blank" style="margin-right: 0.5rem; padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">GitHub</a>
+            <a href="#" target="_blank" style="padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">Deploy</a>
+          </div>
+        </div>
+    </div>
+  
+      <!-- Navegação -->
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+  </section>
+  
+
+  <section id="contato" data-aos="fade-up">
+    <h2 class="section">Contato</h2>
+    <form class="contact-form" id="contact-form">
+      <input type="text" name="user_name" placeholder="Seu nome" required />
+      <input type="email" name="user_email" placeholder="Seu email" required />
+      <textarea name="message" rows="5" placeholder="Sua mensagem..." required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+    <div style="margin-top: 2rem; text-align: center;">
+      <a href="https://github.com/seu-usuario" target="_blank" style="margin-right: 1rem; color: white; font-size: 1.5rem;">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+      <a href="https://linkedin.com/in/seu-usuario" target="_blank" style="color: white; font-size: 1.5rem;">
+        <i class="fab fa-linkedin"></i> LinkedIn
+      </a>
+    </div>
+  </section>
+
+
+  <!-- Botão de modo escuro/claro -->
+<div style="position: fixed; bottom: 1rem; right: 1rem; z-index: 1001;">
+    <button onclick="toggleTheme()" style="padding: 0.5rem 1rem; background-color: var(--accent); color: black; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+      Alternar Tema
+    </button>
+  </div>
+  
+  <footer>
+    &copy; 2025 Victor Lopes. Todos os direitos reservados.
+  </footer>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
