@@ -264,6 +264,53 @@ a {
   margin-top: 1.8rem;
 }
 
+.progress-card {
+  margin-top: 1.4rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(29, 34, 48, 0.1);
+}
+
+.progress-header,
+.progress-values {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.progress-header strong {
+  font-size: 1.35rem;
+}
+
+.progress-values {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.progress-track {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 0.95rem;
+  margin-top: 0.9rem;
+  border-radius: 999px;
+  background: rgba(15, 111, 92, 0.14);
+  border: 1px solid rgba(15, 111, 92, 0.22);
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--primary) 0%, #18aa8a 100%);
+  transition: width 400ms ease;
+}
+
 .button,
 .icon-button {
   display: inline-flex;
@@ -490,6 +537,35 @@ a {
   background: var(--primary);
   color: #fff;
   box-shadow: 0 14px 24px rgba(15, 111, 92, 0.18);
+}
+
+.pix-confirmation {
+  margin-top: 1rem;
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  background: rgba(200, 139, 53, 0.1);
+  border: 1px solid rgba(200, 139, 53, 0.35);
+}
+
+.pix-confirmation strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.pix-confirmation ul {
+  margin: 0.7rem 0 0;
+  padding-left: 1rem;
+  color: var(--muted);
+}
+
+.pix-confirmation li {
+  margin-top: 0.35rem;
+  line-height: 1.45;
+}
+
+.pix-confirmation span {
+  color: var(--text);
+  font-weight: 700;
 }
 
 .qr-placeholder {

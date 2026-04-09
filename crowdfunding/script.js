@@ -2,6 +2,65 @@ const toast = document.getElementById("toast");
 const pixKey = document.getElementById("pixKey");
 const copyPixButton = document.getElementById("copyPix");
 const sharePageButton = document.getElementById("sharePage");
+const progressCard = document.querySelector(".progress-card");
+const campaignPercent = document.getElementById("campaignPercent");
+const campaignRaised = document.getElementById("campaignRaised");
+const campaignGoal = document.getElementById("campaignGoal");
+const campaignBar = document.getElementById("campaignBar");
+const progressTrack = document.querySelector(".progress-track");
+
+function formatCurrencyBRL(value) {
+  return new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+function setupCampaignProgress() {
+  if (!progressCard) {
+    return;
+  }
+
+  const goal = Number(progressCard.dataset.goal);
+  const current = Number(progressCard.dataset.current);
+
+  if (
+    !Number.isFinite(goal) ||
+    !Number.isFinite(current) ||
+    goal <= 0 ||
+    current < 0
+  ) {
+    return;
+  }
+
+  const progress = Math.min((current / goal) * 100, 100);
+  const roundedProgress = Math.round(progress);
+
+  if (campaignPercent) {
+    campaignPercent.textContent = `${roundedProgress}%`;
+  }
+
+  if (campaignRaised) {
+    campaignRaised.textContent = `${formatCurrencyBRL(current)} arrecadado`;
+  }
+
+  if (campaignGoal) {
+    campaignGoal.textContent = `Meta: ${formatCurrencyBRL(goal)}`;
+  }
+
+  if (campaignBar) {
+    campaignBar.style.width = `${progress}%`;
+  }
+
+  if (progressTrack) {
+    progressTrack.setAttribute("aria-valuenow", String(roundedProgress));
+    progressTrack.setAttribute(
+      "aria-valuetext",
+      `${roundedProgress}% da meta alcançada`,
+    );
+  }
+}
 
 function showToast(message) {
   if (!toast) {
@@ -88,4 +147,5 @@ function setupRevealAnimations() {
 
 copyPixButton?.addEventListener("click", copyPix);
 sharePageButton?.addEventListener("click", sharePage);
+setupCampaignProgress();
 setupRevealAnimations();

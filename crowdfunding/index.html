@@ -12,7 +12,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="/styles.css" />
 </head>
 
 <body>
@@ -57,6 +57,24 @@
                             <span>já faz diferença de verdade</span>
                         </article>
                     </div>
+
+                    <section class="progress-card" aria-label="Progresso da campanha" data-goal="65000"
+                        data-current="0">
+                        <div class="progress-header">
+                            <span class="card-label">Progresso da campanha</span>
+                            <strong id="campaignPercent">0%</strong>
+                        </div>
+
+                        <div class="progress-values">
+                            <span id="campaignRaised">R$ 0 arrecadado</span>
+                            <span id="campaignGoal">Meta: R$ 0</span>
+                        </div>
+
+                        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                            aria-valuenow="0" aria-valuetext="0% da meta alcançada">
+                            <span class="progress-fill" id="campaignBar"></span>
+                        </div>
+                    </section>
 
                     <div class="hero-actions">
                         <a class="button button-primary" href="#contribuir">Apoiar agora</a>
@@ -157,7 +175,8 @@
                     </div>
                     <div class="support-note">
                         <strong>Mesmo R$ 1 conta.</strong>
-                        <span>O importante é fazer parte dessa virada.</span>
+                        <span>Ao realizar esse sonho, vou compartilhar toda a minha vivência em Portugal para vocês
+                            acompanharem cada etapa de perto.</span>
                     </div>
                 </div>
             </section>
@@ -172,12 +191,25 @@
                     <article class="payment-card">
                         <span class="card-label">Chave PIX</span>
                         <div class="pix-box">
-                            <code id="pixKey" data-pix="SUA_CHAVE_PIX_AQUI">SUA_CHAVE_PIX_AQUI</code>
+                            <code id="pixKey"
+                                data-pix="victorlopes3101+neon@gmail.com">victorlopes3101+neon@gmail.com</code>
                             <button class="icon-button" id="copyPix" type="button">Copiar</button>
                         </div>
                         <p class="fineprint">
                             Troque a chave acima pela sua chave real. O botão copiar funciona automaticamente.
                         </p>
+
+                        <div class="pix-confirmation" aria-label="Dados para confirmar o destinatário do PIX">
+                            <strong>Confirme antes de pagar</strong>
+                            <ul>
+                                <li><span>Favorecido:</span> Victor Lopes Fernandes</li>
+                                <li><span>Tipo de chave:</span> E-mail</li>
+                                <li><span>Chave:</span> victorlopes3101+neon@gmail.com</li>
+                                <li><span>Banco:</span> Neon</li>
+                                <li><span>Finalidade:</span> Campanha de estudos em Portugal</li>
+                            </ul>
+                        </div>
+
                         <div class="payment-actions">
                             <a class="button button-primary" id="sharePage" href="#">Compartilhar página</a>
                         </div>
@@ -202,7 +234,7 @@
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="script.js"></script>
+    <script src="/script.js"></script>
 </body>
 
 </html>
