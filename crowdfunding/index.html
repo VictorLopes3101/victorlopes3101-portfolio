@@ -12,8 +12,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="/crowdfunding/styles.css" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/crowdfunding/styles.css"
+        onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.href='/styles.css';}" />
 </head>
 
 <body>
@@ -24,7 +24,10 @@
         <header class="hero section reveal">
             <nav class="topbar">
                 <div class="brand">
-                    <span class="brand-mark">V</span>
+                    <span class="brand-mark">
+                        <img src="/crowdfunding/assets/images/foto_pessoal.png" alt="Foto de perfil do Victor"
+                            onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='/assets/images/foto_pessoal.png';}" />
+                    </span>
                     <div>
                         <strong>Victor</strong>
                         <span>Sonho em Portugal</span>
@@ -88,11 +91,10 @@
                 </div>
 
                 <aside class="hero-panel">
-                    <div class="photo-stack" aria-label="Espaços reservados para fotos">
-                        <div class="photo-placeholder large">Sua foto principal</div>
-                        <div class="photo-row">
-                            <div class="photo-placeholder">Foto 2</div>
-                            <div class="photo-placeholder">Foto 3</div>
+                    <div class="photo-stack" aria-label="Foto do Victor">
+                        <div class="photo-placeholder large">
+                            <img src="/crowdfunding/assets/images/caricatura.png" alt="Caricatura do Victor"
+                                onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='/assets/images/caricatura.png';}" />
                         </div>
                     </div>
 
@@ -134,6 +136,38 @@
                             “Essa não é só uma viagem. É uma mudança de realidade.”
                         </p>
                     </aside>
+                </div>
+            </section>
+
+            <section class="section reveal">
+                <div class="section-heading">
+                    <span class="section-kicker">Universidade de Aveiro</span>
+                    <h2>Onde vou estudar em Portugal</h2>
+                </div>
+
+                <div class="campus-grid">
+                    <aside class="campus-photo">
+                        <img src="/crowdfunding/assets/images/universidade-de-aveiro.png"
+                            alt="Victor se preparando para estudar na Universidade de Aveiro"
+                            onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='/assets/images/universidade-de-aveiro.png';}" />
+                    </aside>
+                    <article class="campus-card">
+                        <p>
+                            A Universidade de Aveiro e uma universidade publica de referencia em Portugal, com forte
+                            foco em inovacao, ciencia e tecnologia.
+                        </p>
+                        <p>
+                            O ambiente academico e internacional, com laboratorios modernos, projetos com empresas e uma
+                            estrutura que prepara os alunos para o mercado global.
+                        </p>
+                        <ul class="campus-highlights">
+                            <li>Localizada em Aveiro, cidade universitaria segura e bem conectada.</li>
+                            <li>Reconhecida por cursos fortes nas areas de tecnologia e engenharia.</li>
+                            <li>Alta proximidade com pesquisa aplicada e oportunidades profissionais.</li>
+                        </ul>
+                    </article>
+
+
                 </div>
             </section>
 
@@ -219,10 +253,11 @@
                     <article class="qr-card">
                         <span class="card-label">QR Code</span>
                         <div class="qr-placeholder">
-                            <span>Inserir QR code aqui</span>
+                            <img src="/crowdfunding/assets/images/qrcode.png" alt="QR Code PIX para doacao"
+                                onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='/assets/images/qrcode.png';}" />
                         </div>
                         <p class="fineprint">
-                            Você pode substituir esse bloco por uma imagem PNG, SVG ou pelo QR do seu gerador preferido.
+                            Escaneie com o app do seu banco e confirme os dados do favorecido antes de pagar.
                         </p>
                     </article>
                 </div>
@@ -235,8 +270,27 @@
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="/crowdfunding/script.js"></script>
-    <script src="/script.js"></script>
+    <script>
+        (function () {
+            const sources = ["/crowdfunding/script.js", "/script.js"];
+
+            function loadAt(index) {
+                if (index >= sources.length) {
+                    return;
+                }
+
+                const script = document.createElement("script");
+                script.src = sources[index];
+                script.defer = true;
+                script.onerror = function () {
+                    loadAt(index + 1);
+                };
+                document.body.appendChild(script);
+            }
+
+            loadAt(0);
+        })();
+    </script>
 </body>
 
 </html>
