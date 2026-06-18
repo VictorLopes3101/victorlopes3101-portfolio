@@ -1,401 +1,311 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Victor Lopes | Portfólio</title>
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
-
-  <!-- AOS Animations -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-  <!-- Swiper CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
-
-  <style>
-    :root {
-      --bg-color: #0f172a;
-      --primary: #1e293b;
-      --accent: #38bdf8;
-      --placeholder: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --radius: 16px;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text);
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    header {
-      position: fixed;
-      width: 100%;
-      background-color: var(--primary);
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 1000;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    header nav a {
-      margin-left: 1.5rem;
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 500;
-      transition: color 0.3s ease;
-    }
-
-    header nav a:hover {
-      color: var(--accent);
-    }
-
-    .hero {
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 2rem;
-    }
-
-    .hero h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero h2 {
-      font-size: 1.5rem;
-      font-weight: 500;
-      margin-bottom: 1rem;
-      color: var(--accent);
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 600px;
-      margin-bottom: 2rem;
-      line-height: 1.6;
-    }
-
-    .hero .buttons a {
-      margin: 0 0.5rem;
-      padding: 0.75rem 1.5rem;
-      background-color: var(--accent);
-      color: #000;
-      border-radius: var(--radius);
-      text-decoration: none;
-      font-weight: bold;
-      transition: all 0.3s ease;
-    }
-
-    .hero .buttons a:hover {
-      background-color: #0ea5e9;
-    }
-
-    .stacks img {
-      height: 48px;
-      margin: 0.5rem;
-      transition: transform 0.3s ease;
-    }
-
-    .stacks img:hover {
-      transform: scale(1.1);
-    }
-
-    .swiper {
-      width: 100%;
-      padding: 2rem 0;
-    }
-
-    .swiper-slide {
-      background-color: var(--primary);
-      padding: 2rem;
-      border-radius: var(--radius);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-    }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      background: var(--placeholder);
-      padding: 2rem;
-      border-radius: var(--radius);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    .contact-form input,
-    .contact-form textarea {
-      padding: 0.75rem 1rem;
-      background: var(--placeholder);
-      border: 1px solid #334155;
-      color: white;
-      border-radius: var(--radius);
-      font-size: 1rem;
-    }
-
-    .contact-form button {
-      background-color: var(--accent);
-      color: #000;
-      font-weight: 600;
-      border: none;
-      border-radius: var(--radius);
-      padding: 0.75rem;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background 0.3s ease;
-    }
-
-    .contact-form button:hover {
-      background-color: #0ea5e9;
-    }
-
-    section {
-      padding: 4rem 2rem;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .section {
-      text-align: center;
-      font-size: 1.5rem;
-      font-weight: 600;
-      margin-bottom: 2rem;
-      color: var(--text);
-    }
-
-    .section::after {
-      content: "";
-      display: block;
-      width: 40px;
-      height: 3px;
-      margin: 0.5rem auto 0;
-      background-color: var(--accent);
-      border-radius: 6px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .swiper-button-prev,
-    .swiper-button-next {
-      color: var(--accent);
-      top: 50%;
-      transform: translateY(-50%);
-      width: 32px;
-      height: 32px;
-      z-index: 10;
-    }
-
-    .swiper-button-prev {
-      left: 0px;
-    }
-
-    .swiper-button-next {
-      right: 0px;
-    }
-
-    @media (max-width: 480px) {
-      .swiper-button-prev {
-        left: -10px;
-      }
-      .swiper-button-next {
-        right: -10px;
-      }
-      .hero h1 {
-        font-size: 1.75rem;
-      }
-      .hero h2 {
-        font-size: 1.2rem;
-      }
-      .hero .buttons a {
-        margin: 0.5rem 0;
-        display: inline-block;
-        width: 100%;
-        max-width: 250px;
-      }
-      .contact-form input,
-      .contact-form textarea,
-      .contact-form button {
-        font-size: 0.95rem;
-      }
-      section {
-        padding: 3rem 1rem;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <div><strong>Victor Lopes</strong></div>
-    <nav>
-      <a href="#sobre">Sobre</a>
-      <a href="#stacks">Stacks</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#contato">Contato</a>
-    </nav>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">VL</a>
+      <nav class="nav">
+        <a href="#sobre">Sobre</a>
+        <a href="#stacks">Stacks</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+        <i class="fas fa-moon"></i>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
 
-  <section class="hero" id="home">
-    <h1>Victor Lopes</h1>
-    <h2><span id="typed"></span></h2>
-    <p></p>
-    <div class="buttons">
-      <a href="#contato">Fale comigo</a>
-      <a href="CV - Victor Lopes ABR2025.pdf" target="_blank">Baixar Currículo</a>
-    </div>
-  </section>
-
-  <section id="sobre" data-aos="fade-up">
-    <h2 class="section">Sobre Mim</h2>
-    <p>Sou um analista de sistemas e dados com forte atuação em desenvolvimento web e análise técnica. Conecto código e inteligência de dados para criar soluções que otimizam decisões e geram valor real.
-    </p>
-  </section>
-
-  <section id="stacks" data-aos="fade-up">
-    <h2 class="section">Stacks & Idiomas</h2>
-  
-    <h3>Front-end</h3>
-    <div class="stacks">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" title="HTML" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" title="CSS" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" title="React" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-line.svg" alt="Next.js" title="Next.js" style="background-color: white; border-radius: 4px; padding: 2px;" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" title="TypeScript" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" title="PHP" />
-    </div>
-  
-    <h3>Back-end</h3>
-    <div class="stacks">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" title="Node.js" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" title="Python" />
-    </div>
-  
-    <h3>Bancos de Dados</h3>
-    <div class="stacks">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" title="PostgreSQL" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" alt="Oracle" title="Oracle" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL" />
-    </div>
-  
-    <h3>Versionamento</h3>
-    <div class="stacks">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" title="Git" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" title="GitHub" style="background-color: white; border-radius: 4px; padding: 2px;" />
-    </div>
-  
-    <p style="margin-top: 1rem;"><strong>Outras ferramentas:</strong> TailwindCSS, Shadcn UI, SQL Server, Prisma ORM, React Hook Form, Zod, Lucide Icons, Recharts</p>
-    <p><strong>Pacote Office:</strong> Excel, Word e Power Point Pré-avançado e Power BI Intermediário</p>
-    <p><strong>Hospedagem:</strong> Vercel, Railway, Supabase</p>
-    <p><strong>Autenticação:</strong> NextAuth.js, Clerk, Supabase Auth</p>
-    <p><strong>Pagamentos:</strong> Stripe, MercadoPago, Pagar.me</p>
-    <p><strong>Idiomas:</strong> Português (Nativo), Inglês (Pré-avançado), Alemão (Básico)</p>
-  </section>
-  
-  <section id="projetos" data-aos="fade-up">
-    <h2 class="section">Projetos</h2>
-    <div class="swiper swiper-container">
-      <div class="swiper-wrapper">
-        <!-- Slide 1 -->
-        <div class="swiper-slide">
-          <img src="https://via.placeholder.com/600x300" alt="Imagem do Projeto" style="width: 100%; border-radius: 12px; margin-bottom: 1rem;">
-          <h3 style="margin-bottom: 0.5rem;">Nome do Projeto 1</h3>
-          <p style="margin-bottom: 1rem; color: var(--muted);">Descrição curta do projeto que mostra suas funcionalidades principais.</p>
-          <a href="#" target="_blank" style="margin-right: 0.5rem; padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">GitHub</a>
-          <a href="#" target="_blank" style="padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">Deploy</a>
-        </div>
-  
-        <!-- Slide 2 -->
-        <div class="swiper-slide">
-          <img src="https://via.placeholder.com/600x300" alt="Imagem do Projeto" style="width: 100%; border-radius: 12px; margin-bottom: 1rem;">
-          <h3 style="margin-bottom: 0.5rem;">Nome do Projeto 2</h3>
-          <p style="margin-bottom: 1rem; color: var(--muted);">Descrição curta do projeto que mostra suas funcionalidades principais.</p>
-          <a href="#" target="_blank" style="margin-right: 0.5rem; padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">GitHub</a>
-          <a href="#" target="_blank" style="padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">Deploy</a>
-        </div>
-  
-        <!-- Slide 3 -->
-        <div class="swiper-slide">
-            <img src="https://via.placeholder.com/600x300" alt="Imagem do Projeto" style="width: 100%; border-radius: 12px; margin-bottom: 1rem;">
-            <h3 style="margin-bottom: 0.5rem;">Nome do Projeto 3</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted);">Descrição curta do projeto que mostra suas funcionalidades principais.</p>
-            <a href="#" target="_blank" style="margin-right: 0.5rem; padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">GitHub</a>
-            <a href="#" target="_blank" style="padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">Deploy</a>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="hero-text" data-reveal>
+          <span class="hero-tag">Analista de Sistemas & Dados</span>
+          <h1 class="hero-title">Victor Lopes</h1>
+          <div class="hero-subtitle">
+            <span id="typed"></span>
           </div>
-
-        <!-- Slide 4 -->
-        <div class="swiper-slide">
-            <img src="https://via.placeholder.com/600x300" alt="Imagem do Projeto" style="width: 100%; border-radius: 12px; margin-bottom: 1rem;">
-            <h3 style="margin-bottom: 0.5rem;">Nome do Projeto 4</h3>
-            <p style="margin-bottom: 1rem; color: var(--muted);">Descrição curta do projeto que mostra suas funcionalidades principais.</p>
-            <a href="#" target="_blank" style="margin-right: 0.5rem; padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">GitHub</a>
-            <a href="#" target="_blank" style="padding: 0.5rem 1rem; background-color: var(--accent); color: #000; border-radius: 8px; text-decoration: none; font-weight: bold;">Deploy</a>
+          <p class="hero-description">
+            Conecto código e inteligência de dados para criar soluções que otimizam decisões e geram valor real.
+          </p>
+          <div class="hero-actions">
+            <a href="#contato" class="btn btn-primary">Fale comigo</a>
+            <a href="CV - Victor Lopes JUN2026.pdf" target="_blank" class="btn btn-outline">
+              <i class="fas fa-download"></i> Currículo
+            </a>
+          </div>
+          <div class="hero-social">
+            <a href="https://github.com/victorlopes3101" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/victorlopes3101" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
           </div>
         </div>
-    </div>
-  
-      <!-- Navegação -->
-      <div class="swiper-button-prev"></div>
-      <div class="swiper-button-next"></div>
-    </div>
-  </section>
-  
+        <div class="hero-visual" data-reveal>
+          <img src="foto_perfil.JPG" alt="Victor Lopes" class="avatar-image" />
+        </div>
+      </div>
+    </section>
 
-  <section id="contato" data-aos="fade-up">
-    <h2 class="section">Contato</h2>
-    <form class="contact-form" id="contact-form">
-      <input type="text" name="user_name" placeholder="Seu nome" required />
-      <input type="email" name="user_email" placeholder="Seu email" required />
-      <textarea name="message" rows="5" placeholder="Sua mensagem..." required></textarea>
-      <button type="submit">Enviar</button>
-    </form>
-    <div style="margin-top: 2rem; text-align: center;">
-      <a href="https://github.com/seu-usuario" target="_blank" style="margin-right: 1rem; color: white; font-size: 1.5rem;">
-        <i class="fab fa-github"></i> GitHub
-      </a>
-      <a href="https://linkedin.com/in/seu-usuario" target="_blank" style="color: white; font-size: 1.5rem;">
-        <i class="fab fa-linkedin"></i> LinkedIn
-      </a>
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-number">01</span>
+          <h2 class="section-title">Sobre Mim</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="about-content" data-reveal>
+          <p>
+            Sou analista de sistemas e dados com forte atuação em desenvolvimento web e análise técnica.
+            Minha abordagem conecta código e inteligência de dados para criar soluções que otimizam
+            decisões e geram valor real para os negócios.
+          </p>
+          <div class="about-info">
+            <div class="about-card">
+              <i class="fas fa-code"></i>
+              <span>Analista de Sistemas</span>
+            </div>
+            <div class="about-card">
+              <i class="fas fa-chart-bar"></i>
+              <span>Analista de Dados</span>
+            </div>
+            <div class="about-card">
+              <i class="fas fa-laptop-code"></i>
+              <span>Full Stack</span>
+            </div>
+            <div class="about-card">
+              <i class="fas fa-robot"></i>
+              <span>Automação (RPA)</span>
+            </div>
+            <div class="about-card">
+              <i class="fab fa-python"></i>
+              <span>Desenvolvedor Python</span>
+            </div>
+            <div class="about-card">
+              <i class="fab fa-node-js"></i>
+              <span>Desenvolvedor Node.js</span>
+            </div>
+            <div class="about-card">
+              <i class="fas fa-rocket"></i>
+              <span>Criador de SaaS</span>
+            </div>
+            <div class="about-card">
+              <i class="fas fa-chart-line"></i>
+              <span>Power BI & SQL</span>
+            </div>
+            <div class="about-card">
+              <i class="fas fa-brain"></i>
+              <span>Entusiasta de IA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stacks">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-number">02</span>
+          <h2 class="section-title">Stacks & Idiomas</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="skills-grid" data-reveal>
+          <div class="skill-category">
+            <h3><i class="fas fa-paint-brush"></i> Front-end</h3>
+            <div class="skill-tags">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span>
+              <span>Next.js</span><span>TypeScript</span><span>PHP</span>
+              <span>TailwindCSS</span><span>Shadcn UI</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3><i class="fas fa-server"></i> Back-end</h3>
+            <div class="skill-tags">
+              <span>Node.js</span><span>Python</span><span>Prisma ORM</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3><i class="fas fa-database"></i> Bancos de Dados</h3>
+            <div class="skill-tags">
+              <span>PostgreSQL</span><span>Oracle</span><span>MySQL</span><span>SQL Server</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3><i class="fas fa-tools"></i> Ferramentas</h3>
+            <div class="skill-tags">
+              <span>Git</span><span>GitHub</span><span>React Hook Form</span><span>Zod</span>
+              <span>Lucide Icons</span><span>Recharts</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3><i class="fas fa-rocket"></i> Hospedagem & Auth</h3>
+            <div class="skill-tags">
+              <span>Vercel</span><span>Railway</span><span>Supabase</span>
+              <span>NextAuth.js</span><span>Clerk</span><span>Supabase Auth</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3><i class="fas fa-credit-card"></i> Pagamentos</h3>
+            <div class="skill-tags">
+              <span>Stripe</span><span>MercadoPago</span><span>Pagar.me</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3><i class="fas fa-file-alt"></i> Pacote Office</h3>
+            <div class="skill-tags">
+              <span>Excel</span><span>Word</span><span>PowerPoint</span><span>Power BI</span>
+            </div>
+          </div>
+          <div class="skill-category">
+            <h3><i class="fas fa-language"></i> Idiomas</h3>
+            <div class="skill-tags">
+              <span>Português (Nativo)</span><span>Inglês (Pré-avançado)</span><span>Alemão (Básico)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projetos">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-number">03</span>
+          <h2 class="section-title">Projetos</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="projects-grid" id="projectsGrid" data-reveal>
+          <div class="project-card">
+            <div class="project-image">
+              <div class="project-placeholder">
+                <i class="fas fa-folder-open"></i>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Nome do Projeto 1</h3>
+              <p>Descrição curta do projeto que mostra suas funcionalidades principais.</p>
+              <div class="project-links">
+                <a href="#" target="_blank" class="btn btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" target="_blank" class="btn btn-sm btn-primary"><i class="fas fa-external-link-alt"></i> Deploy</a>
+              </div>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-image">
+              <div class="project-placeholder">
+                <i class="fas fa-folder-open"></i>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Nome do Projeto 2</h3>
+              <p>Descrição curta do projeto que mostra suas funcionalidades principais.</p>
+              <div class="project-links">
+                <a href="#" target="_blank" class="btn btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" target="_blank" class="btn btn-sm btn-primary"><i class="fas fa-external-link-alt"></i> Deploy</a>
+              </div>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-image">
+              <div class="project-placeholder">
+                <i class="fas fa-folder-open"></i>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Nome do Projeto 3</h3>
+              <p>Descrição curta do projeto que mostra suas funcionalidades principais.</p>
+              <div class="project-links">
+                <a href="#" target="_blank" class="btn btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" target="_blank" class="btn btn-sm btn-primary"><i class="fas fa-external-link-alt"></i> Deploy</a>
+              </div>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-image">
+              <div class="project-placeholder">
+                <i class="fas fa-folder-open"></i>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Nome do Projeto 4</h3>
+              <p>Descrição curta do projeto que mostra suas funcionalidades principais.</p>
+              <div class="project-links">
+                <a href="#" target="_blank" class="btn btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" target="_blank" class="btn btn-sm btn-primary"><i class="fas fa-external-link-alt"></i> Deploy</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-number">04</span>
+          <h2 class="section-title">Contato</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="contact-wrapper" data-reveal>
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label for="user_name">Nome</label>
+              <input type="text" id="user_name" name="user_name" placeholder="Seu nome" required />
+            </div>
+            <div class="form-group">
+              <label for="user_email">Email</label>
+              <input type="email" id="user_email" name="user_email" placeholder="seu@email.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Mensagem</label>
+              <textarea id="message" name="message" rows="5" placeholder="Sua mensagem..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              Enviar Mensagem <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fab fa-github"></i>
+              <a href="https://github.com/victorlopes3101" target="_blank">github.com/victorlopes3101</a>
+            </div>
+            <div class="contact-item">
+              <i class="fab fa-linkedin-in"></i>
+              <a href="https://linkedin.com/in/victorlopes3101" target="_blank">linkedin.com/in/victorlopes3101</a>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-file-pdf"></i>
+              <a href="CV - Victor Lopes JUN2026.pdf" target="_blank">Baixar Currículo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2025 Victor Lopes. Todos os direitos reservados.</p>
+      <div class="footer-links">
+        <a href="https://github.com/victorlopes3101" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/victorlopes3101" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      </div>
     </div>
-  </section>
-
-
-  <!-- Botão de modo escuro/claro -->
-<div style="position: fixed; bottom: 1rem; right: 1rem; z-index: 1001;">
-    <button onclick="toggleTheme()" style="padding: 0.5rem 1rem; background-color: var(--accent); color: black; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
-      Alternar Tema
-    </button>
-  </div>
-  
-  <footer>
-    &copy; 2025 Victor Lopes. Todos os direitos reservados.
   </footer>
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script src="./main.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>

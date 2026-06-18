@@ -1,76 +1,112 @@
 // Typed.js
-var typed = new Typed('#typed', {
-    strings: ['Analista de Dados e Sistemas', 'Dev Fullstack'],
-    typeSpeed: 50,
-    backSpeed: 30,
-    loop: true
-  });
-  
-  // Swiper
-  const swiper = new Swiper('.swiper', {
-    loop: true,
-    autoplay: {
-      delay: 3000,
-      disableOnInteraction: false,
-    },
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev',
-    },
-    grabCursor: true,
-    centeredSlides: true,
-    slidesPerView: 1,
-    breakpoints: {
-      768: {
-        slidesPerView: 2,
-      },
-      1024: {
-        slidesPerView: 3,
-      },
-    },
-    spaceBetween: 30,
-    effect: 'slide',
-  });
-  
-  // AOS
-  AOS.init();
-  
-  // EmailJS
-  (function() {
-    emailjs.init("XbA4HQmb7d76wCm9V");
-  })();
-  
-  document.getElementById('contact-form')?.addEventListener('submit', function(event) {
-    event.preventDefault();
-  
-    emailjs.sendForm('service_ptxr6f9', 'template_wtynx9r', this)
-      .then(function(response) {
-        alert('Mensagem enviada com sucesso!');
-      }, function(error) {
-        alert('Erro ao enviar. Tente novamente.');
-        console.log(error);
+new Typed("#typed", {
+  strings: [
+    "☕ Movido a Café e Código",
+    "🚀 Dev Full Stack (ênfase em Back-end)",
+    "📊 Analista de Dados",
+    "🤖 Automação e IA",
+    "⚡ Python • Node.js • SQL",
+    "💡 Construindo SaaS do Zero",
+  ],
+  typeSpeed: 50,
+  backSpeed: 30,
+  loop: true,
+  showCursor: true,
+  cursorChar: "|",
+});
+
+// EmailJS
+(function () {
+  emailjs.init("ixTztQesUvjXvuCqA");
+})();
+
+document
+  .getElementById("contact-form")
+  ?.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    const original = btn.innerHTML;
+    btn.innerHTML = 'Enviando... <i class="fas fa-spinner fa-spin"></i>';
+    btn.disabled = true;
+
+    const formData = {
+      user_name: this.user_name.value,
+      user_email: this.user_email.value,
+      message: this.message.value,
+    };
+
+    emailjs
+      .send("service_zvf7f9f", "template_wtynx9r", formData)
+      .then(
+        function () {
+          alert("Mensagem enviada com sucesso!");
+          e.target.reset();
+        },
+        function (error) {
+          console.error("EmailJS error:", error);
+          alert("Erro ao enviar: " + (error.text || "verifique o console"));
+        },
+      )
+      .finally(function () {
+        btn.innerHTML = original;
+        btn.disabled = false;
       });
   });
-  
-  // Theme Toggle
-  function toggleTheme() {
-    const root = document.documentElement;
-    const currentBg = getComputedStyle(root).getPropertyValue('--bg-color').trim();
-  
-    if (currentBg === '#0f172a') {
-      root.style.setProperty('--bg-color', '#f8fafc');
-      root.style.setProperty('--primary', '#e2e8f0');
-      root.style.setProperty('--accent', '#0ea5e9');
-      root.style.setProperty('--placeholder', '#fff');
-      root.style.setProperty('--text', '#1e293b');
-      root.style.setProperty('--muted', '#475569');
-    } else {
-      root.style.setProperty('--bg-color', '#0f172a');
-      root.style.setProperty('--primary', '#1e293b');
-      root.style.setProperty('--accent', '#38bdf8');
-      root.style.setProperty('--placeholder', '#1e293b');
-      root.style.setProperty('--text', '#f1f5f9');
-      root.style.setProperty('--muted', '#94a3b8');
-    }
+
+// Theme Toggle
+const themeToggle = document.getElementById("themeToggle");
+const html = document.documentElement;
+const icon = themeToggle?.querySelector("i");
+
+function setTheme(theme) {
+  html.setAttribute("data-theme", theme);
+  localStorage.setItem("theme", theme);
+  if (icon) {
+    icon.className = theme === "dark" ? "fas fa-moon" : "fas fa-sun";
   }
-  
+}
+
+const saved = localStorage.getItem("theme");
+if (saved) {
+  setTheme(saved);
+} else {
+  setTheme("dark");
+}
+
+themeToggle?.addEventListener("click", function () {
+  const current = html.getAttribute("data-theme");
+  setTheme(current === "dark" ? "light" : "dark");
+});
+
+// Mobile Menu
+const menuToggle = document.getElementById("menuToggle");
+const nav = document.querySelector(".nav");
+
+menuToggle?.addEventListener("click", function () {
+  nav?.classList.toggle("active");
+  this.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav a").forEach(function (link) {
+  link.addEventListener("click", function () {
+    nav?.classList.remove("active");
+    menuToggle?.classList.remove("active");
+  });
+});
+
+// Scroll Reveal
+const observer = new IntersectionObserver(
+  function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
+);
+
+document.querySelectorAll("[data-reveal]").forEach(function (el) {
+  observer.observe(el);
+});
