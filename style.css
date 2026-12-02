@@ -476,9 +476,12 @@ body {
   justify-content: center;
 }
 
-.project-placeholder {
-  font-size: 3rem;
-  color: var(--border);
+.project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .project-info {
